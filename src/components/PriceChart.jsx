@@ -187,6 +187,7 @@ export default function PriceChart({
   spot,
   tfSets = null,
   major = null,
+  planLines = [],
 }) {
   const containerRef = useRef(null);
   const chartRef = useRef(null);
@@ -196,6 +197,7 @@ export default function PriceChart({
   const volumeAvgLineRef = useRef(null);
   const candleBarsRef = useRef([]);
   const refLevelsRef = useRef([]);
+  const planLinesRef = useRef([]);
   const spotRef = useRef(spot);
   const metricsRef = useRef(null);
   const rangeIdResolved =
@@ -301,6 +303,7 @@ export default function PriceChart({
 
   candleBarsRef.current = candleBars;
   refLevelsRef.current = refLevels;
+  planLinesRef.current = planLines;
   spotRef.current = spot;
   metricsRef.current = volMetrics;
   rangeIdRef.current = rangeIdResolved;
@@ -341,6 +344,12 @@ export default function PriceChart({
           if (lvl.price < floor || lvl.price > ceiling) continue;
           minValue = Math.min(minValue, lvl.price);
           maxValue = Math.max(maxValue, lvl.price);
+        }
+        for (const pl of planLinesRef.current) {
+          if (Number.isFinite(pl.price)) {
+            minValue = Math.min(minValue, pl.price);
+            maxValue = Math.max(maxValue, pl.price);
+          }
         }
         const s = spotRef.current;
         if (Number.isFinite(s)) {
@@ -423,6 +432,22 @@ export default function PriceChart({
           lineStyle: LineStyle.Solid,
           axisLabelVisible: true,
           title: 'spot',
+        }),
+      );
+    }
+
+    // Trade-plan overlay (entry / stop / target): always drawn, never band-filtered.
+    for (const pl of planLinesRef.current) {
+      if (!Number.isFinite(pl.price)) continue;
+      const color = pl.kind === 'stop' ? '#f07178' : pl.kind === 'target' ? '#3ecf8e' : '#3d9cf0';
+      priceLinesRef.current.push(
+        series.createPriceLine({
+          price: pl.price,
+          color,
+          lineWidth: 2,
+          lineStyle: LineStyle.Solid,
+          axisLabelVisible: true,
+          title: pl.label,
         }),
       );
     }
@@ -636,7 +661,7 @@ export default function PriceChart({
     if (!series) return;
     applyAutoscale(series);
     applyPriceLines(series);
-  }, [refLevels, spot, chartEpoch]);
+  }, [refLevels, spot, chartEpoch, planLines]);
 
   // Keep avg line in sync when metrics change without bar identity change
   useEffect(() => {

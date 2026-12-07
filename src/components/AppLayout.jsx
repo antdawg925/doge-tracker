@@ -14,6 +14,7 @@ const NAV = [
   { to: '/plan', label: 'Plan' },
   { to: '/positions', label: 'Positions' },
   { to: '/scanner', label: 'Scanner' },
+  { to: '/ladder', label: 'Ladder' },
   { to: '/bot', label: 'My Bot' },
   { to: '/paper', label: 'Paper Comp' },
 ];

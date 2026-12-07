@@ -32,13 +32,14 @@ export default function MobileTabBar() {
   const { user, loading, displayName, isOwner, hasBotAccess, signOut, pendingRequests } = useAuth();
   const tabs = user || loading ? TABS.filter((t) => t.to !== '/home') : TABS;
   const [open, setOpen] = useState(false);
-  const moreActive = ['/positions', '/admin', '/paper-lab'].some((p) => pathname.startsWith(p));
+  const moreActive = ['/positions', '/ladder', '/admin', '/paper-lab'].some((p) => pathname.startsWith(p));
   return (
     <>
       {open ? (
         <div className="msheet" role="dialog" aria-label="More" onClick={() => setOpen(false)}>
           <div className="msheet__panel" onClick={(e) => e.stopPropagation()}>
             <NavLink to="/positions" className="msheet__item" onClick={() => setOpen(false)}>Positions</NavLink>
+            {user ? <NavLink to="/ladder" className="msheet__item" onClick={() => setOpen(false)}>Ladder calc</NavLink> : null}
             <NavLink to="/paper" className="msheet__item" onClick={() => setOpen(false)}>Paper Comp</NavLink>
             {hasBotAccess || isOwner ? <NavLink to="/paper-lab" className="msheet__item" onClick={() => setOpen(false)}>Paper Lab</NavLink> : null}
             {isOwner ? (

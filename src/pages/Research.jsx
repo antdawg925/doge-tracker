@@ -9,6 +9,7 @@ import MajorLevelsPanel from '../components/MajorLevelsPanel';
 import PriceChart from '../components/PriceChart';
 // Old level panels (SupportPanel / ResistancePanel / SuggestedStops) stay in the repo; Research uses MajorLevelsPanel.
 import PositionRail from '../components/PositionRail';
+import TradePlanPanel, { planLinesOf } from '../components/tools/TradePlanPanel.jsx';
 import ResearchPaperBox from '../components/paper/ResearchPaperBox.jsx';
 import NewsPanel from '../components/NewsPanel';
 import FundamentalsPanel from '../components/FundamentalsPanel';
@@ -175,6 +176,9 @@ export default function Research() {
     }
     return Number.isFinite(low) && Number.isFinite(high) ? { low, high } : null;
   }, [bars]);
+  const [tradePlan, setTradePlan] = useState(null);
+  const planLines = useMemo(() => planLinesOf(tradePlan), [tradePlan]);
+  const show5Y = useCallback(() => setRangeId('5Y'), [setRangeId]);
   const [tab, setTab] = useState(() => {
     try {
       return localStorage.getItem('tsb.research.tab') || 'levels';
@@ -246,6 +250,7 @@ export default function Research() {
             spot={price}
             tfSets={tfSets}
             major={major}
+            planLines={planLines}
           />
           <KeyStats
             price={price}
@@ -281,6 +286,7 @@ export default function Research() {
             }
           >
           </PositionRail>
+          <TradePlanPanel asset={asset} spot={price} major={major} onPlanChange={setTradePlan} onShow5Y={show5Y} rangeId={rangeId} />
           <ResearchPaperBox asset={asset} spot={price} major={major} enabled={Boolean(user?.id)} />
         </aside>
       </div>

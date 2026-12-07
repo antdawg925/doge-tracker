@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import Research from './pages/Research';
 import Positions from './pages/Positions';
 import ScannerHub from './pages/ScannerHub';
+import Ladder from './pages/Ladder';
 import Plan from './pages/Plan';
 import Alerts from './pages/Alerts';
 import Login from './pages/Login';
@@ -50,6 +51,7 @@ export default function App() {
                 <Route path="/research" element={<Research />} />
                 <Route path="/positions" element={<Positions />} />
                 <Route path="/scanner" element={<ScannerHub />} />
+                <Route path="/ladder" element={<Ladder />} />
                 {/* Plan: the publish surface; any signed-in user reads it (no bot gating) */}
                 <Route path="/plan" element={<Plan />} />
                 {/* Trade Smart Bot tier; others see the locked screen with Request access */}
